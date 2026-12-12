@@ -32,6 +32,7 @@ import type {
   PortfolioAnalyticsOut,
   PortfolioCreateRequest,
   PortfolioResetRequest,
+  ReturnDefinition,
   RunScope,
   ScanCoverageOut,
   ScanResultOut,
@@ -48,7 +49,7 @@ import type {
   UserPublic,
   UserRegisterRequest,
 } from "../types/api";
-import { apiRequest, getApiBaseUrl, getStoredToken } from "./client";
+import { ApiError, apiRequest, getApiBaseUrl, getStoredToken } from "./client";
 
 const API_V1 = "/api/v1";
 
@@ -315,3 +316,57 @@ export const api = {
   getAuditHistory: (limit = 50): Promise<AuditHistoryResponse> =>
     apiRequest(`${API_V1}/audit?limit=${limit}`),
 };
+
+const _forecastFallbackCache = new Map<string, ForecastOut>();
+
+/**
+ * Cache a deterministically generated forecast in-session so multi-instance
+ * serverless hops don't flash 404s when an adjacent container generated the ID.
+ */
+export function cacheForecastResult(fct: ForecastOut): void {
+  if (fct?.forecast_id) {
+    _forecastFallbackCache.set(fct.forecast_id, fct);
+  }
+}
+
+/**
+ * Fetch a forecast run by ID and automatically recover from stateless/cold
+ * container 404 misses on baseline signals by regenerating deterministically.
+ */
+export async function resolveForecastWithFallback(
+  forecastId: string,
+  fallback?: {
+    instrumentId: string;
+    forecastHorizon?: "7D" | "30D" | "90D";
+    returnDefinition?: ReturnDefinition;
+    runScope?: RunScope;
+  },
+): Promise<ForecastOut> {
+  try {
+    const fetched = await api.getForecast(forecastId);
+    cacheForecastResult(fetched);
+    return fetched;
+  } catch (err) {
+    if (
+      err instanceof ApiError &&
+      err.status === 404 &&
+      fallback &&
+      fallback.runScope !== "SCENARIO"
+    ) {
+      const cached = _forecastFallbackCache.get(forecastId);
+      if (cached) return cached;
+      if (typeof api.rerunForecast === "function") {
+        const horizon = fallback.forecastHorizon ?? "30D";
+        const def = fallback.returnDefinition ?? "TOTAL_RETURN";
+        const regenerated = await api.rerunForecast(fallback.instrumentId, {
+          forecast_horizon: horizon,
+          return_definition: def,
+        });
+        _forecastFallbackCache.set(forecastId, regenerated);
+        cacheForecastResult(regenerated);
+        return regenerated;
+      }
+    }
+    throw err;
+  }
+}

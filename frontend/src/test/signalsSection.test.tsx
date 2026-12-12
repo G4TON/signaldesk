@@ -193,4 +193,38 @@ describe("SectionSignals (Section B)", () => {
       });
     });
   });
+
+  it("recovers cleanly from serverless 404 Forecast run not found without showing an error banner", async () => {
+    const { ApiError } = await import("../api/client");
+    vi.spyOn(api, "listSignals").mockResolvedValue([{ ...sampleSignal, forecast_id: "fct-missing-404" }]);
+    vi.spyOn(api, "getForecast").mockRejectedValue(
+      new ApiError({ message: "Forecast run not found.", status: 404, code: "HTTP_404" }),
+    );
+    const rerunSpy = vi.spyOn(api, "rerunForecast").mockResolvedValue({
+      ...sampleForecast,
+      forecast_id: "fct-regenerated",
+    });
+    vi.spyOn(api, "getMarketData").mockResolvedValue(fallbackMarketData);
+
+    render(
+      <SectionSignals
+        instruments={instruments}
+        selectedInstrumentId="NSE:TCS"
+        onSelectInstrument={vi.fn()}
+        onInspectEvidence={vi.fn()}
+        user={null}
+        onOpenAuth={vi.fn()}
+        reliability={null}
+      />,
+    );
+
+    await waitFor(() => {
+      expect(rerunSpy).toHaveBeenCalledWith("NSE:TCS", {
+        forecast_horizon: "30D",
+        return_definition: "TOTAL_RETURN",
+      });
+    });
+    expect(screen.queryByText(/Forecast run not found/i)).not.toBeInTheDocument();
+    expect(await screen.findByTestId("signals-hero-card")).toBeInTheDocument();
+  });
 });

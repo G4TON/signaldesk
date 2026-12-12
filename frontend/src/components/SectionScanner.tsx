@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AlertTriangle, CheckCircle2, Clock, Loader2, Radar } from "lucide-react";
 import { ApiError } from "../api/client";
-import { api } from "../api/endpoints";
+import { api, resolveForecastWithFallback } from "../api/endpoints";
 import { useLanguage } from "../context/LanguageContext";
 import { useVoice } from "../context/VoiceContext";
 import type {
@@ -91,9 +91,27 @@ export function SectionScanner({
         ? scan.risk_adjusted_alternative.forecast_id
         : null;
 
+    const horizonTyped =
+      scan.forecast_horizon === "7D" || scan.forecast_horizon === "90D"
+        ? scan.forecast_horizon
+        : "30D";
     const [wFct, aFct] = await Promise.all([
-      winnerFctId ? api.getForecast(winnerFctId).catch(() => null) : Promise.resolve(null),
-      altFctId ? api.getForecast(altFctId).catch(() => null) : Promise.resolve(null),
+      winnerFctId && scan.winner
+        ? resolveForecastWithFallback(winnerFctId, {
+            instrumentId: scan.winner.instrument_id,
+            forecastHorizon: horizonTyped,
+            returnDefinition: "TOTAL_RETURN",
+            runScope: "BASELINE",
+          }).catch(() => null)
+        : Promise.resolve(null),
+      altFctId && scan.risk_adjusted_alternative
+        ? resolveForecastWithFallback(altFctId, {
+            instrumentId: scan.risk_adjusted_alternative.instrument_id,
+            forecastHorizon: horizonTyped,
+            returnDefinition: "TOTAL_RETURN",
+            runScope: "BASELINE",
+          }).catch(() => null)
+        : Promise.resolve(null),
     ]);
     if (!mountedRef.current) return null;
     setWinnerForecast(wFct);

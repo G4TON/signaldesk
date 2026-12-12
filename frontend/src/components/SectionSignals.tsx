@@ -8,7 +8,7 @@ import {
   ShieldAlert,
 } from "lucide-react";
 import { ApiError } from "../api/client";
-import { api } from "../api/endpoints";
+import { api, cacheForecastResult, resolveForecastWithFallback } from "../api/endpoints";
 import { useLanguage } from "../context/LanguageContext";
 import { useVoice } from "../context/VoiceContext";
 import type {
@@ -150,7 +150,15 @@ export function SectionSignals({
     setDetailError(null);
 
     Promise.all([
-      api.getForecast(selectedSignal.forecast_id),
+      resolveForecastWithFallback(selectedSignal.forecast_id, {
+        instrumentId: selectedSignal.instrument_id,
+        forecastHorizon:
+          selectedSignal.forecast_horizon === "7D" || selectedSignal.forecast_horizon === "90D"
+            ? selectedSignal.forecast_horizon
+            : "30D",
+        returnDefinition: selectedSignal.return_definition,
+        runScope: selectedSignal.run_scope,
+      }),
       api.getMarketData(selectedSignal.instrument_id),
       api.getEvidenceOverview(selectedSignal.instrument_id).catch(() => null),
     ])
@@ -171,7 +179,15 @@ export function SectionSignals({
     return () => {
       cancelled = true;
     };
-  }, [selectedSignal?.signal_id, selectedSignal?.forecast_id, selectedSignal?.instrument_id, t.signals.detailErrorTitle]);
+  }, [
+    selectedSignal?.signal_id,
+    selectedSignal?.forecast_id,
+    selectedSignal?.instrument_id,
+    selectedSignal?.forecast_horizon,
+    selectedSignal?.return_definition,
+    selectedSignal?.run_scope,
+    t.signals.detailErrorTitle,
+  ]);
 
   async function handleRerunAnalysis() {
     const instId = selectedSignal?.instrument_id ?? selectedInstrumentId;
@@ -179,10 +195,14 @@ export function SectionSignals({
     setRerunning(true);
     setRerunError(null);
     try {
-      await api.rerunForecast(instId, {
+      const created = await api.rerunForecast(instId, {
         forecast_horizon: rerunHorizon,
         return_definition: rerunDef,
       });
+      if (created) {
+        cacheForecastResult(created);
+        setForecast(created);
+      }
       await fetchSignals();
       const updatedEv = await api.getEvidenceOverview(instId).catch(() => null);
       if (updatedEv) setEvidenceOverview(updatedEv);

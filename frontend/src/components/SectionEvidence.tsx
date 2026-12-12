@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { RefreshCw } from "lucide-react";
 import { ApiError } from "../api/client";
-import { api } from "../api/endpoints";
+import { api, resolveForecastWithFallback } from "../api/endpoints";
 import { useLanguage } from "../context/LanguageContext";
 import { useVoice } from "../context/VoiceContext";
 import type {
@@ -105,7 +105,16 @@ export function SectionEvidence({
       setOverview(ev);
 
       if (sigs[0]) {
-        const fct = await api.getForecast(sigs[0].forecast_id).catch(() => null);
+        const sig = sigs[0];
+        const fct = await resolveForecastWithFallback(sig.forecast_id, {
+          instrumentId: activeInstrumentId,
+          forecastHorizon:
+            sig.forecast_horizon === "7D" || sig.forecast_horizon === "90D"
+              ? sig.forecast_horizon
+              : "30D",
+          returnDefinition: sig.return_definition,
+          runScope: "BASELINE",
+        }).catch(() => null);
         if (reqId !== loadReqIdRef.current) return;
         setBaselineForecast(fct);
       } else {
