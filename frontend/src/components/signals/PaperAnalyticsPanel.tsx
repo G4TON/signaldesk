@@ -57,10 +57,29 @@ export function PaperAnalyticsPanel({
     const poly = (getter: (p: (typeof pts)[number]) => number) =>
       pts.map((p, i) => `${xAt(i).toFixed(1)},${yAt(getter(p)).toFixed(1)}`).join(" ");
 
+    const hatchCount = 40;
+    const hatchBars = Array.from({ length: hatchCount }, (_, i) => {
+      const f = (i / Math.max(1, hatchCount - 1)) * (pts.length - 1);
+      const loIdx = Math.floor(f);
+      const hiIdx = Math.min(pts.length - 1, loIdx + 1);
+      const frac = f - loIdx;
+      const v0 = pts[loIdx]!.equity_incl_fees;
+      const v1 = pts[hiIdx]!.equity_incl_fees;
+      const cx = pad.left + (i / Math.max(1, hatchCount - 1)) * plotW;
+      const cy = yAt(v0 + frac * (v1 - v0));
+      return {
+        key: i,
+        x: cx - 2.4,
+        y: cy,
+        height: Math.max(3, pad.top + plotH - cy),
+      };
+    });
+
     return {
       width,
       height,
       pad,
+      hatchBars,
       yTicks: [yMin, (yMin + yMax) / 2, yMax],
       yAt,
       inclLine: poly((p) => p.equity_incl_fees),
@@ -143,7 +162,7 @@ export function PaperAnalyticsPanel({
 
             <div className="row-wrap small">
               <span>
-                <strong style={{ color: "var(--accent-primary)" }}>━━</strong>{" "}
+                <strong style={{ color: "var(--chart-line)" }}>━━</strong>{" "}
                 {t.paperTrading.portfolioInclLegend}
               </span>
               <span>
@@ -151,12 +170,12 @@ export function PaperAnalyticsPanel({
                 {t.paperTrading.portfolioExclLegend}
               </span>
               <span>
-                <strong style={{ color: "var(--text-muted)" }}>┄┄</strong>{" "}
+                <strong style={{ color: "var(--chart-bench)" }}>━━</strong>{" "}
                 {t.paperTrading.benchmarkLegend}
               </span>
             </div>
 
-            <div style={{ width: "100%", overflowX: "auto" }}>
+            <div className="argos-chart-well" style={{ width: "100%", overflowX: "auto" }}>
               <svg
                 viewBox={`0 0 ${svgGeometry.width} ${svgGeometry.height}`}
                 role="img"
@@ -173,13 +192,13 @@ export function PaperAnalyticsPanel({
                         x2={svgGeometry.width - svgGeometry.pad.right}
                         y2={y}
                         stroke="var(--border-subtle)"
-                        strokeDasharray="3 3"
+                        strokeOpacity="0.55"
                       />
                       <text
                         x={svgGeometry.pad.left - 8}
                         y={y + 4}
                         textAnchor="end"
-                        fill="var(--text-secondary)"
+                        fill="var(--text-muted)"
                         fontSize="10"
                         fontFamily="IBM Plex Mono, monospace"
                       >
@@ -188,24 +207,37 @@ export function PaperAnalyticsPanel({
                     </g>
                   );
                 })}
+                {svgGeometry.hatchBars.map((bar) => (
+                  <rect
+                    key={`eq-hatch-${bar.key}`}
+                    x={bar.x}
+                    y={bar.y}
+                    width="4.8"
+                    height={bar.height}
+                    rx="1.5"
+                    fill="var(--chart-hatch)"
+                  />
+                ))}
                 <polyline
                   fill="none"
-                  stroke="var(--text-muted)"
-                  strokeWidth="1.8"
-                  strokeDasharray="3 3"
+                  stroke="var(--chart-bench)"
+                  strokeOpacity="0.78"
+                  strokeWidth="1.9"
                   points={svgGeometry.benchLine}
                 />
                 <polyline
                   fill="none"
                   stroke="var(--positive)"
-                  strokeWidth="2"
-                  strokeDasharray="5 3"
+                  strokeWidth="1.8"
+                  strokeDasharray="4 3"
                   points={svgGeometry.exclLine}
                 />
                 <polyline
                   fill="none"
-                  stroke="var(--accent-primary)"
-                  strokeWidth="2.5"
+                  stroke="var(--chart-line)"
+                  strokeWidth="2.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
                   points={svgGeometry.inclLine}
                 />
               </svg>

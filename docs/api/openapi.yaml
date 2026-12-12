@@ -131,6 +131,40 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/instruments/{instrument_id}/history:
+    get:
+      tags:
+      - Market Data
+      summary: Get Market History
+      operationId: get_market_history_api_v1_instruments__instrument_id__history_get
+      parameters:
+      - name: instrument_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Instrument Id
+      - name: window
+        in: query
+        required: false
+        schema:
+          type: string
+          pattern: ^(1M|3M|6M)$
+          default: 6M
+          title: Window
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MarketHistoryOut'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
   /api/v1/scans:
     post:
       tags:
@@ -2469,6 +2503,61 @@ components:
       - avg_daily_volume_20d
       - volatility_annualized
       title: MarketDataRecordOut
+    MarketHistoryOut:
+      properties:
+        instrument_id:
+          type: string
+          title: Instrument Id
+        ticker:
+          type: string
+          title: Ticker
+        benchmark:
+          type: string
+          title: Benchmark
+          default: NIFTY 50
+        window:
+          type: string
+          title: Window
+          default: 6M
+        points:
+          items:
+            $ref: '#/components/schemas/MarketHistoryPointOut'
+          type: array
+          title: Points
+      type: object
+      required:
+      - instrument_id
+      - ticker
+      title: MarketHistoryOut
+    MarketHistoryPointOut:
+      properties:
+        date:
+          type: string
+          title: Date
+        stock_close:
+          type: number
+          exclusiveMinimum: 0.0
+          title: Stock Close
+        benchmark_close:
+          type: number
+          exclusiveMinimum: 0.0
+          title: Benchmark Close
+        stock_rebased:
+          type: number
+          exclusiveMinimum: 0.0
+          title: Stock Rebased
+        benchmark_rebased:
+          type: number
+          exclusiveMinimum: 0.0
+          title: Benchmark Rebased
+      type: object
+      required:
+      - date
+      - stock_close
+      - benchmark_close
+      - stock_rebased
+      - benchmark_rebased
+      title: MarketHistoryPointOut
     MarketSessionStatus:
       type: string
       enum:

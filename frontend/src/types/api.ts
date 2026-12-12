@@ -182,6 +182,22 @@ export interface MarketDataRecordOut {
   volatility_annualized: number;
 }
 
+export interface MarketHistoryPointOut {
+  date: string;
+  stock_close: number;
+  benchmark_close: number;
+  stock_rebased: number;
+  benchmark_rebased: number;
+}
+
+export interface MarketHistoryOut {
+  instrument_id: string;
+  ticker: string;
+  benchmark: string;
+  window: "1M" | "3M" | "6M";
+  points: MarketHistoryPointOut[];
+}
+
 export interface ClaimSubmitRequest {
   instrument_id: string;
   source_url?: string | null;

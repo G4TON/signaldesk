@@ -172,6 +172,8 @@ describe("SectionScanner (Section A)", () => {
     expect(screen.getByText("INSUFFICIENT_LIQUIDITY: 1")).toBeInTheDocument();
     expect(screen.getByText("USD/INR currency swing risk")).toBeInTheDocument();
     expect(screen.getByText(/2 verified source\(s\)/i)).toBeInTheDocument();
+    expect(screen.getByTestId("scanner-wallet-cards")).toBeInTheDocument();
+    expect(screen.getByText(/All Scanned Stocks — Quick View/i)).toBeInTheDocument();
   });
 
   it("displays NO_RELIABLE_OPPORTUNITY honestly without inventing a winner", async () => {

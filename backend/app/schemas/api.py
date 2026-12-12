@@ -186,6 +186,22 @@ class MarketDataRecordOut(BaseModel):
     volatility_annualized: float
 
 
+class MarketHistoryPointOut(BaseModel):
+    date: str
+    stock_close: float = Field(..., gt=0)
+    benchmark_close: float = Field(..., gt=0)
+    stock_rebased: float = Field(..., gt=0)
+    benchmark_rebased: float = Field(..., gt=0)
+
+
+class MarketHistoryOut(BaseModel):
+    instrument_id: str
+    ticker: str
+    benchmark: str = "NIFTY 50"
+    window: str = "6M"
+    points: list[MarketHistoryPointOut] = Field(default_factory=list)
+
+
 # ---------------------------------------------------------------------------
 # Claims, Evidence, Verification & Double Confirmation
 # ---------------------------------------------------------------------------

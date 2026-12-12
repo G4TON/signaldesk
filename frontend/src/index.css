@@ -1,98 +1,140 @@
 :root {
-  --bg-canvas: #000000;
-  --bg-mesh: radial-gradient(circle at 14% 6%, rgba(56, 189, 248, 0.11), transparent 36%),
-    radial-gradient(circle at 86% 18%, rgba(192, 132, 252, 0.08), transparent 40%),
-    radial-gradient(circle at 50% 100%, rgba(16, 185, 129, 0.05), transparent 45%),
-    #000000;
-  --bg-panel: rgba(15, 16, 20, 0.72);
-  --bg-elevated: rgba(24, 25, 32, 0.72);
-  --bg-subtle: rgba(39, 41, 50, 0.8);
-  --bg-input: rgba(10, 11, 15, 0.88);
-  --header-bg: rgba(8, 9, 13, 0.78);
-  --table-head-bg: rgba(20, 21, 27, 0.92);
-  --row-hover-bg: rgba(255, 255, 255, 0.035);
+  /* Midnight Obsidian-Indigo Studio Mesh harmonized with Violet, Coral & Lime */
+  --bg-canvas: #080714;
+  --bg-mesh: radial-gradient(64% 58% at 14% 12%, rgba(99, 102, 241, 0.28) 0%, transparent 62%),
+    radial-gradient(52% 50% at 88% 10%, rgba(194, 78, 58, 0.22) 0%, transparent 58%),
+    radial-gradient(56% 52% at 74% 84%, rgba(124, 58, 237, 0.20) 0%, transparent 62%),
+    radial-gradient(44% 46% at 20% 88%, rgba(56, 189, 248, 0.11) 0%, transparent 60%),
+    linear-gradient(155deg, #06050e 0%, #0e0a24 52%, #080714 100%);
 
-  --glass-border: rgba(255, 255, 255, 0.11);
-  --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.13);
-  --glass-shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
-  --border-subtle: rgba(255, 255, 255, 0.09);
-  --border-strong: rgba(255, 255, 255, 0.2);
+  /* #5 Argos Blue-Violet Gradient Boxes Everywhere over Satya Canvas */
+  --bg-panel: radial-gradient(circle at 100% 0%, rgba(181, 82, 60, 0.56) 0%, rgba(181, 82, 60, 0) 48%),
+    linear-gradient(155deg, rgba(91, 59, 158, 0.9) 0%, rgba(26, 18, 56, 0.94) 85%);
+  --bg-elevated: rgba(36, 25, 74, 0.78);
+  --bg-subtle: rgba(54, 38, 108, 0.84);
+  --bg-input: rgba(24, 17, 52, 0.92);
+  --header-bg: linear-gradient(155deg, rgba(64, 43, 120, 0.92), rgba(24, 17, 52, 0.92));
+  --table-head-bg: rgba(36, 25, 74, 0.96);
+  --row-hover-bg: rgba(228, 252, 124, 0.08);
 
-  --text-primary: #f8fafc;
-  --text-secondary: #a1a1aa;
-  --text-muted: #94a3b8;
-  --active-tab-text: #ffffff;
+  --chart-line: #e4fc7c;
+  --chart-bench: #ffffff;
+  --chart-hatch: rgba(255, 255, 255, 0.11);
+  --chart-band: rgba(228, 252, 124, 0.08);
+  --chart-grid: rgba(255, 255, 255, 0.08);
+  --chart-well-bg: radial-gradient(circle at 100% 0%, rgba(181, 82, 60, 0.44) 0%, rgba(181, 82, 60, 0) 50%),
+    linear-gradient(155deg, #4b3186 0%, #1a1238 88%);
+  --argos-lime: #e4fc7c;
+  --argos-ink: #0b0b0f;
+  --argos-border: rgba(255, 255, 255, 0.18);
+  --argos-hero-bg: radial-gradient(circle at 100% 0%, #b5523c 0%, rgba(181, 82, 60, 0) 48%),
+    linear-gradient(155deg, #5b3b9e 0%, #1a1238 85%);
+  --argos-pill-bg: #24194a;
+  --argos-pill-text: #ffffff;
+  --hero-text: #ffffff;
+  --hero-muted: #ebe6f7;
+  --warm-sand: #e9d3ad;
 
-  --primary-btn-bg: #f8fafc;
-  --primary-btn-hover: #ffffff;
-  --primary-btn-border: #ffffff;
-  --primary-btn-text: #09090b;
+  --glass-border: rgba(255, 255, 255, 0.18);
+  --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  --glass-shadow: 0 28px 56px -22px rgba(26, 18, 56, 0.62);
+  --border-subtle: rgba(255, 255, 255, 0.18);
+  --border-strong: rgba(255, 255, 255, 0.30);
 
-  --accent-primary: #38bdf8;
-  --accent-primary-bg: rgba(56, 189, 248, 0.12);
-  --accent-primary-border: rgba(56, 189, 248, 0.36);
+  --text-primary: #ffffff;
+  --text-secondary: #ebe6f7;
+  --text-muted: #d2c9ec;
+  --active-tab-text: #0b0b0f;
 
-  --positive: #34d399;
-  --positive-bg: rgba(16, 185, 129, 0.13);
-  --positive-border: rgba(16, 185, 129, 0.36);
+  --primary-btn-bg: #e4fc7c;
+  --primary-btn-hover: #edff99;
+  --primary-btn-border: #e4fc7c;
+  --primary-btn-text: #0b0b0f;
 
-  --negative: #f87171;
-  --negative-bg: rgba(239, 68, 68, 0.13);
-  --negative-border: rgba(239, 68, 68, 0.38);
+  --accent-primary: #e4fc7c;
+  --accent-primary-bg: rgba(228, 252, 124, 0.12);
+  --accent-primary-border: rgba(228, 252, 124, 0.48);
 
-  --warning: #fbbf24;
-  --warning-bg: rgba(245, 158, 11, 0.13);
-  --warning-border: rgba(245, 158, 11, 0.38);
+  --positive: #6ee7a0;
+  --positive-bg: rgba(110, 231, 160, 0.14);
+  --positive-border: rgba(110, 231, 160, 0.36);
+
+  --negative: #ff8a80;
+  --negative-bg: rgba(255, 138, 128, 0.14);
+  --negative-border: rgba(255, 138, 128, 0.38);
+
+  --warning: #f2c46b;
+  --warning-bg: rgba(242, 196, 107, 0.14);
+  --warning-border: rgba(242, 196, 107, 0.38);
 
   --scenario: #c084fc;
-  --scenario-bg: rgba(192, 132, 252, 0.13);
+  --scenario-bg: rgba(192, 132, 252, 0.14);
   --scenario-border: rgba(192, 132, 252, 0.38);
 
-  --neutral-bg: rgba(148, 163, 184, 0.12);
-  --neutral-border: rgba(148, 163, 184, 0.28);
+  --neutral-bg: rgba(161, 161, 170, 0.14);
+  --neutral-border: rgba(255, 255, 255, 0.16);
 
-  --font-sans: "Plus Jakarta Sans", "Inter", "Noto Sans Devanagari", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Inter", "Manrope", "Noto Sans Devanagari", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  --radius-sm: 10px;
-  --radius-md: 14px;
-  --radius-lg: 18px;
+  --radius-sm: 14px;
+  --radius-md: 22px;
+  --radius-lg: 26px;
   --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 [data-theme="light"] {
-  --bg-canvas: #f5f6f8;
-  --bg-mesh: radial-gradient(circle at 12% 8%, rgba(2, 132, 199, 0.12), transparent 36%),
-    radial-gradient(circle at 86% 16%, rgba(126, 34, 206, 0.08), transparent 40%),
-    radial-gradient(circle at 50% 100%, rgba(4, 120, 87, 0.05), transparent 46%),
-    #f5f6f8;
-  --bg-panel: rgba(255, 255, 255, 0.8);
-  --bg-elevated: rgba(255, 255, 255, 0.92);
-  --bg-subtle: rgba(226, 232, 240, 0.72);
-  --bg-input: rgba(255, 255, 255, 0.96);
-  --header-bg: rgba(255, 255, 255, 0.82);
-  --table-head-bg: rgba(248, 250, 252, 0.94);
-  --row-hover-bg: rgba(15, 23, 42, 0.03);
+  --bg-canvas: #eef0fa;
+  --bg-mesh: radial-gradient(58% 60% at 12% 10%, rgba(129, 140, 248, 0.18) 0%, transparent 60%),
+    radial-gradient(50% 52% at 88% 12%, rgba(225, 112, 85, 0.12) 0%, transparent 56%),
+    radial-gradient(52% 52% at 50% 96%, rgba(91, 59, 158, 0.10) 0%, transparent 60%),
+    linear-gradient(145deg, #f4f5fb 0%, #eef0fa 52%, #f8f9fc 100%);
+  --bg-panel: radial-gradient(circle at 100% 0%, rgba(225, 112, 85, 0.10) 0%, transparent 48%),
+    linear-gradient(155deg, rgba(238, 240, 252, 0.94) 0%, rgba(255, 255, 255, 0.96) 85%);
+  --bg-elevated: rgba(255, 255, 255, 0.96);
+  --bg-subtle: rgba(238, 242, 255, 0.88);
+  --bg-input: rgba(255, 255, 255, 0.98);
+  --header-bg: rgba(255, 255, 255, 0.9);
+  --table-head-bg: rgba(241, 245, 249, 0.96);
+  --row-hover-bg: rgba(79, 70, 229, 0.05);
 
-  --glass-border: rgba(15, 23, 42, 0.09);
-  --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.95);
-  --glass-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
-  --border-subtle: rgba(15, 23, 42, 0.1);
-  --border-strong: rgba(15, 23, 42, 0.22);
+  --chart-line: #4f46e5;
+  --chart-bench: #334155;
+  --chart-hatch: rgba(79, 70, 229, 0.11);
+  --chart-band: rgba(79, 70, 229, 0.08);
+  --chart-grid: rgba(15, 23, 42, 0.08);
+  --chart-well-bg: radial-gradient(circle at 100% 0%, rgba(225, 112, 85, 0.10) 0%, transparent 48%),
+    linear-gradient(155deg, rgba(244, 246, 255, 0.98) 0%, rgba(255, 255, 255, 0.98) 88%);
+  --argos-lime: #4f46e5;
+  --argos-ink: #ffffff;
+  --argos-border: rgba(79, 70, 229, 0.16);
+  --argos-hero-bg: radial-gradient(circle at 100% 0%, rgba(225, 112, 85, 0.16) 0%, transparent 48%),
+    linear-gradient(155deg, rgba(226, 229, 252, 0.96) 0%, rgba(255, 255, 255, 0.98) 85%);
+  --argos-pill-bg: rgba(79, 70, 229, 0.1);
+  --argos-pill-text: #1e1b4b;
+  --hero-text: #0f172a;
+  --hero-muted: #475569;
+  --warm-sand: #7e22ce;
+
+  --glass-border: rgba(79, 70, 229, 0.14);
+  --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  --glass-shadow: 0 18px 40px rgba(30, 27, 75, 0.08);
+  --border-subtle: rgba(79, 70, 229, 0.14);
+  --border-strong: rgba(79, 70, 229, 0.28);
 
   --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #64748b;
-  --active-tab-text: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --active-tab-text: #ffffff;
 
-  --primary-btn-bg: #0f172a;
-  --primary-btn-hover: #1e293b;
-  --primary-btn-border: #0f172a;
+  --primary-btn-bg: #4f46e5;
+  --primary-btn-hover: #4338ca;
+  --primary-btn-border: #4f46e5;
   --primary-btn-text: #ffffff;
 
-  --accent-primary: #0284c7;
-  --accent-primary-bg: rgba(2, 132, 199, 0.1);
-  --accent-primary-border: rgba(2, 132, 199, 0.34);
+  --accent-primary: #4f46e5;
+  --accent-primary-bg: rgba(79, 70, 229, 0.12);
+  --accent-primary-border: rgba(79, 70, 229, 0.34);
 
   --positive: #047857;
   --positive-bg: rgba(4, 120, 87, 0.11);
@@ -280,9 +322,9 @@ textarea {
   align-items: center;
   gap: 4px;
   background: var(--bg-elevated);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-sm);
-  padding: 3px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  padding: 4px;
   box-shadow: var(--glass-specular);
 }
 
@@ -290,10 +332,10 @@ textarea {
   display: inline-flex;
   align-items: center;
   background: var(--bg-elevated);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-sm);
-  padding: 3px;
-  gap: 3px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  padding: 4px;
+  gap: 4px;
   box-shadow: var(--glass-specular);
 }
 
@@ -304,8 +346,8 @@ textarea {
   font-size: 12px;
   font-weight: 600;
   min-height: 32px;
-  padding: 5px 11px;
-  border-radius: 7px;
+  padding: 5px 12px;
+  border-radius: 999px;
   cursor: pointer;
   transition: background-color 150ms var(--ease-spring), color 150ms ease, border-color 150ms ease;
 }
@@ -315,10 +357,10 @@ textarea {
 }
 
 .lang-btn.active {
-  background: var(--bg-subtle);
-  border-color: var(--accent-primary-border);
-  color: var(--active-tab-text);
-  box-shadow: var(--glass-specular);
+  background: var(--primary-btn-bg);
+  border-color: var(--primary-btn-border);
+  color: var(--primary-btn-text);
+  box-shadow: none;
 }
 
 /* Workspace Grid + Mac Liquid Glass Left Vertical Sidebar */
@@ -372,8 +414,8 @@ textarea {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 9px 12px;
-  border-radius: var(--radius-sm);
+  padding: 9px 14px;
+  border-radius: 999px;
   border: 1px solid transparent;
   background: transparent;
   color: var(--text-secondary);
@@ -390,27 +432,21 @@ textarea {
 }
 
 .sidebar-tab:hover {
-  background: var(--bg-subtle);
+  background: var(--bg-elevated);
+  border-color: var(--border-subtle);
   color: var(--text-primary);
 }
 
 .sidebar-tab[aria-selected="true"] {
-  background: var(--accent-primary-bg);
-  border-color: var(--accent-primary-border);
-  color: var(--active-tab-text);
+  background: var(--primary-btn-bg);
+  border-color: var(--primary-btn-border);
+  color: var(--primary-btn-text);
   font-weight: 600;
-  box-shadow: var(--glass-specular);
+  box-shadow: none;
 }
 
 .sidebar-tab[aria-selected="true"]::before {
-  content: "";
-  position: absolute;
-  left: 4px;
-  top: 9px;
-  bottom: 9px;
-  width: 3px;
-  border-radius: 999px;
-  background: var(--accent-primary);
+  display: none;
 }
 
 .main-content {
@@ -438,21 +474,21 @@ textarea {
   flex-wrap: wrap;
 }
 
-/* Sub-tabs */
+/* Sub-tabs: Argos segmented pill bar */
 .subtabs {
-  display: flex;
-  gap: 6px;
-  padding: 4px;
-  background: var(--bg-elevated);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-md);
+  display: inline-flex;
+  gap: 4px;
+  padding: 5px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
   flex-wrap: wrap;
 }
 
 .subtab {
   min-height: 36px;
-  padding: 7px 14px;
-  border-radius: var(--radius-sm);
+  padding: 7px 16px;
+  border-radius: 999px;
   border: 1px solid transparent;
   background: transparent;
   color: var(--text-secondary);
@@ -464,33 +500,33 @@ textarea {
 
 .subtab:hover {
   color: var(--text-primary);
-  background: var(--bg-subtle);
+  background: var(--bg-elevated);
 }
 
 .subtab[aria-selected="true"] {
-  background: var(--bg-subtle);
-  border-color: var(--border-strong);
-  color: var(--active-tab-text);
+  background: var(--primary-btn-bg);
+  border-color: var(--primary-btn-border);
+  color: var(--primary-btn-text);
   font-weight: 600;
-  box-shadow: var(--glass-specular);
+  box-shadow: none;
 }
 
-/* KPI Strip & Numeric Cards */
+/* KPI Strip & Unified Argos Dark Cards */
 .hero-strip {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
   gap: 12px;
 }
 
 .kpi-card {
   background: var(--bg-elevated);
-  border: 1px solid var(--glass-border);
+  border: 1px solid var(--border-subtle);
   box-shadow: var(--glass-specular);
   border-radius: var(--radius-md);
-  padding: 14px 16px;
+  padding: 15px 17px;
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 6px;
   transition: border-color 160ms ease, transform 160ms var(--ease-spring);
 }
 
@@ -507,10 +543,10 @@ textarea {
 }
 
 .kpi-value {
-  font-size: 20px;
-  font-weight: 700;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
+  font-size: 24px;
+  font-weight: 300;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
   font-variant-numeric: tabular-nums;
 }
 
@@ -614,10 +650,15 @@ textarea {
 
 .metric-tile {
   background: var(--bg-elevated);
-  border: 1px solid var(--glass-border);
+  border: 1px solid var(--border-subtle);
   box-shadow: var(--glass-specular);
-  border-radius: var(--radius-sm);
-  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  padding: 15px 17px;
+  transition: border-color 160ms ease;
+}
+
+.metric-tile:hover {
+  border-color: var(--accent-primary-border);
 }
 
 .metric-label {
@@ -626,25 +667,26 @@ textarea {
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--text-muted);
-  margin-bottom: 4px;
+  margin-bottom: 5px;
 }
 
 .metric-value {
-  font-size: 16px;
-  font-weight: 700;
+  font-size: 22px;
+  font-weight: 300;
+  letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
 }
 
-/* Buttons with Accessible Hit Footprints */
+/* Buttons with Argos Pill Footprint */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 7px;
   min-height: 36px;
-  padding: 8px 14px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-strong);
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
   background: var(--bg-elevated);
   color: var(--text-primary);
   font-weight: 500;
@@ -802,13 +844,13 @@ textarea {
   border-color: var(--neutral-border);
 }
 
-/* Alerts & Banners */
+/* Alerts & Banners (Argos 20px rounded) */
 .banner {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  padding: 12px 15px;
-  border-radius: var(--radius-sm);
+  padding: 13px 16px;
+  border-radius: 20px;
   border: 1px solid var(--border-subtle);
   background: var(--bg-elevated);
 }
@@ -833,12 +875,13 @@ textarea {
   border-color: var(--scenario-border);
 }
 
-/* Tables */
+/* Tables & Accordions (Argos 22px rounded boxes) */
 .table-wrap {
   width: 100%;
   overflow-x: auto;
+  background: var(--bg-elevated);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
+  border-radius: 22px;
 }
 
 table {
@@ -887,8 +930,9 @@ tr:last-child td {
 /* Accordions */
 details.accordion {
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
+  border-radius: 22px;
   background: var(--bg-elevated);
+  overflow: hidden;
 }
 
 details.accordion summary {
@@ -1041,44 +1085,23 @@ html {
   scroll-padding-top: 84px;
 }
 
-.panel {
-  background: var(--bg-content-surface, #0a0b0f);
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-}
-
-.panel-elevated,
-.kpi-card,
-.metric-tile {
-  background: var(--bg-content-elevated, #121319);
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-}
-
-[data-theme="light"] .panel {
-  background: #ffffff;
-}
-
-[data-theme="light"] .panel-elevated,
-[data-theme="light"] .kpi-card,
-[data-theme="light"] .metric-tile {
-  background: #f8fafc;
-}
-
 @media (prefers-reduced-transparency: reduce) {
   .glass-surface,
   .top-header,
   .sidebar-nav,
+  .panel,
   .modal-dialog {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
   }
   .top-header,
-  .sidebar-nav {
-    background: #0b0c10;
+  .sidebar-nav,
+  .panel {
+    background: #24194a;
   }
   [data-theme="light"] .top-header,
-  [data-theme="light"] .sidebar-nav {
+  [data-theme="light"] .sidebar-nav,
+  [data-theme="light"] .panel {
     background: #ffffff;
   }
 }
@@ -1349,5 +1372,406 @@ html {
   .signaldesk-tour-popover .driver-popover-navigation-btns {
     margin-left: 0;
     justify-content: flex-end;
+  }
+}
+
+
+/* === Satya Warm Frosted Glass + Unified Argos Box & Chart Frame System === */
+.panel {
+  border-radius: var(--radius-lg);
+  background: var(--bg-panel);
+  backdrop-filter: blur(28px) saturate(1.22);
+  -webkit-backdrop-filter: blur(28px) saturate(1.22);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow), var(--glass-specular);
+  padding: 20px 22px;
+}
+
+.panel-elevated,
+.panel-subtle,
+.kpi-card,
+.metric-tile {
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--glass-specular);
+}
+
+.panel-subtle {
+  padding: 16px 18px;
+}
+
+.argos-chart-well {
+  background: var(--chart-well-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: 22px;
+  padding: 16px 18px 12px;
+}
+
+.argos-window-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.argos-win-pill {
+  min-width: 44px;
+  min-height: 30px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--argos-pill-bg);
+  color: var(--argos-pill-text);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.argos-win-pill:hover {
+  border-color: var(--argos-lime);
+}
+
+.argos-win-pill.is-active {
+  background: var(--argos-lime);
+  border-color: var(--argos-lime);
+  color: var(--argos-ink);
+}
+
+[data-theme="light"] .panel {
+  background: var(--bg-panel);
+}
+
+[data-theme="light"] .panel-elevated,
+[data-theme="light"] .panel-subtle,
+[data-theme="light"] .kpi-card,
+[data-theme="light"] .metric-tile {
+  background: var(--bg-elevated);
+}
+
+/* Argos Signature Gradient Hero Card */
+.hero-card-argos {
+  background: var(--argos-hero-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: 28px;
+  padding: 22px 24px;
+  color: var(--hero-text);
+  box-shadow: var(--glass-shadow), var(--glass-specular);
+  display: grid;
+  gap: 14px;
+}
+
+.hero-card-argos .kpi-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--glass-specular);
+  color: var(--hero-text);
+}
+
+.hero-card-argos .kpi-label,
+.hero-card-argos .kpi-sub {
+  color: var(--hero-muted);
+}
+
+.hero-card-argos .kpi-value:not(.text-positive):not(.text-negative) {
+  color: var(--hero-text);
+}
+
+.hero-card-argos .banner {
+  background: var(--bg-elevated);
+  border-color: var(--border-subtle);
+  color: var(--hero-text);
+}
+
+.hero-card-argos .btn:not(.btn-primary) {
+  background: var(--argos-pill-bg);
+  border-color: var(--border-subtle);
+  color: var(--argos-pill-text);
+}
+
+.hero-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.hero-card-kicker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--hero-text);
+}
+
+.hero-ticker-pill {
+  background: var(--argos-pill-bg);
+  color: var(--argos-pill-text);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 11px;
+  font-family: var(--font-mono);
+  letter-spacing: 0.04em;
+}
+
+.hero-big-metric {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.hero-big-number {
+  font-size: 38px;
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--hero-text);
+}
+
+.hero-sub-caption {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--hero-muted);
+}
+
+.argos-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.argos-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--argos-pill-bg);
+  color: var(--argos-pill-text);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.argos-pill-lime {
+  background: var(--argos-lime);
+  color: var(--argos-ink);
+  border-color: var(--argos-lime);
+}
+
+/* Argos Rounded Stock Wallet Cards Grid */
+.stock-wallet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 12px;
+}
+
+.stock-wallet-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 22px;
+  padding: 15px 16px;
+  display: grid;
+  gap: 6px;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+  transition: transform 140ms var(--ease-spring), border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.stock-wallet-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-primary-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.stock-wallet-card.is-winner {
+  border-color: var(--argos-lime);
+  box-shadow: 0 0 0 1px var(--argos-lime);
+}
+
+.stock-wallet-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stock-wallet-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--accent-primary-bg);
+  color: var(--accent-primary);
+  border: 1px solid var(--accent-primary-border);
+  flex-shrink: 0;
+}
+
+.stock-wallet-prob {
+  font-size: 26px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+/* Satya Top-Bordered Debate Cards */
+.agent-card-bull {
+  box-shadow: var(--glass-shadow), inset 0 3px 0 var(--positive);
+}
+.agent-card-bear {
+  box-shadow: var(--glass-shadow), inset 0 3px 0 var(--negative);
+}
+.agent-card-risk {
+  box-shadow: var(--glass-shadow), inset 0 3px 0 var(--warning);
+}
+.agent-card-judge {
+  box-shadow: var(--glass-shadow), inset 0 3px 0 var(--accent-primary);
+}
+
+/* Satya Reasoning Step Ladder */
+.reasoning-ladder {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.rung-row {
+  display: grid;
+  grid-template-columns: minmax(150px, 1.4fr) minmax(80px, 1fr) 74px;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  font-size: 12.5px;
+}
+
+.rung-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.rung-bar {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  position: relative;
+}
+
+[data-theme="light"] .rung-bar {
+  background: rgba(15, 23, 42, 0.09);
+}
+
+.rung-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  transition: width 240ms var(--ease-spring);
+}
+
+.rung-fill.up {
+  background: var(--positive);
+}
+.rung-fill.down {
+  background: var(--negative);
+}
+.rung-fill.flat {
+  background: var(--accent-primary);
+}
+
+.rung-num {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Satya Interactive Evidence Flow Diagram */
+.evflow-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.evflow-cols {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(150px, 1fr));
+  gap: 10px;
+  min-width: 620px;
+}
+
+.evflow-col {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.evflow-col-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding-left: 4px;
+}
+
+.evflow-node {
+  width: 100%;
+  text-align: left;
+  padding: 11px 14px;
+  border-radius: 18px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: border-color 140ms ease, transform 140ms var(--ease-spring), background-color 140ms ease;
+}
+
+.evflow-node:hover,
+.evflow-node.is-active {
+  border-color: var(--accent-primary);
+  background: var(--accent-primary-bg);
+  transform: translateY(-1px);
+}
+
+.evflow-node.tone-ok {
+  border-left: 3px solid var(--positive);
+}
+.evflow-node.tone-bad {
+  border-left: 3px solid var(--negative);
+}
+.evflow-node.tone-warn {
+  border-left: 3px solid var(--warning);
+}
+.evflow-node.tone-info {
+  border-left: 3px solid var(--accent-primary);
+}
+
+@media (max-width: 640px) {
+  .rung-row {
+    grid-template-columns: 1fr auto;
+  }
+  .rung-bar {
+    grid-column: 1 / -1;
   }
 }

@@ -202,6 +202,21 @@ export interface UiDictionary {
     newsBackingTitle: string;
     newsBackingEmpty: string;
     newsSourcesWord: string;
+    heroWinChance: string;
+    ladderTitle: string;
+    ladderSub: string;
+    ladderGross: string;
+    ladderCosts: string;
+    ladderNet: string;
+    ladderDownside: string;
+    flowTitle: string;
+    flowSubtitle: string;
+    flowColSource: string;
+    flowColGate: string;
+    flowColAgents: string;
+    flowColImpact: string;
+    walletHeading: string;
+    walletCaption: string;
   };
   paperTrading: {
     title: string;
@@ -793,6 +808,21 @@ export const DICTIONARY: Record<AppLanguage, UiDictionary> = {
       newsBackingTitle: "Latest Verified News Backing This Forecast",
       newsBackingEmpty: "Click Analyze to fetch the latest verified stock news and update this forecast.",
       newsSourcesWord: "source(s)",
+      heroWinChance: "chance of finishing positive after estimated costs",
+      ladderTitle: "How SignalDesk Built This Forecast",
+      ladderSub: "Step-by-step deterministic math from checked reports and transaction costs.",
+      ladderGross: "Verified Gross Model Return",
+      ladderCosts: "Estimated Taxes, Fees & Slippage",
+      ladderNet: "Net Expected Return (After Costs)",
+      ladderDownside: "Downside Stress Risk Bound",
+      flowTitle: "Live Evidence Flow & Trust Gate",
+      flowSubtitle: "Trace every source from Trust Gate screening through the 4 AI agents into the forecast.",
+      flowColSource: "1. Source",
+      flowColGate: "2. Trust Gate",
+      flowColAgents: "3. Agents",
+      flowColImpact: "4. Impact",
+      walletHeading: "All Scanned Stocks — Quick View",
+      walletCaption: "Sorted by strongest model net estimate. ▲ Positive / ▼ Caution — click any card to inspect signals.",
     },
     paperTrading: {
       title: "Simulated Paper Trading",
@@ -1585,6 +1615,21 @@ export const DICTIONARY: Record<AppLanguage, UiDictionary> = {
       newsBackingTitle: "इस पूर्वानुमान के पीछे की ताज़ा प्रमाणित खबरें",
       newsBackingEmpty: "ताज़ा प्रमाणित खबरें लाने और पूर्वानुमान अपडेट करने के लिए विश्लेषण करें दबाएं।",
       newsSourcesWord: "स्रोत",
+      heroWinChance: "अनुमानित शुल्क के बाद सकारात्मक रहने की संभावना",
+      ladderTitle: "SignalDesk ने यह पूर्वानुमान कैसे बनाया",
+      ladderSub: "प्रमाणित खबरों और भारतीय टैक्स/शुल्क से चरणबद्ध गणितीय गणना।",
+      ladderGross: "प्रमाणित कुल मॉडल रिटर्न",
+      ladderCosts: "अनुमानित टैक्स, शुल्क व स्लिपेज",
+      ladderNet: "शुद्ध अनुमानित रिटर्न (शुल्क के बाद)",
+      ladderDownside: "गिरावट जोखिम सीमा",
+      flowTitle: "लाइव प्रमाण प्रवाह और ट्रस्ट गेट",
+      flowSubtitle: "देखें कि हर खबर ट्रस्ट गेट और 4 AI एजेंट्स से होकर पूर्वानुमान तक कैसे पहुंची।",
+      flowColSource: "1. स्रोत",
+      flowColGate: "2. ट्रस्ट गेट",
+      flowColAgents: "3. एजेंट्स",
+      flowColImpact: "4. प्रभाव",
+      walletHeading: "सभी स्कैन किए गए शेयर — त्वरित दृश्य",
+      walletCaption: "अनुमानित शुद्ध रिटर्न के क्रम में। किसी भी शेयर बॉक्स पर क्लिक कर संकेत देखें।",
     },
     paperTrading: {
       title: "अभ्यास पेपर ट्रेडिंग (वर्चुअल)",

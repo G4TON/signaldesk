@@ -37,23 +37,25 @@ export function ScanCandidateCard({
 
   return (
     <article
-      className="panel stack-md"
-      style={{
-        borderColor: isWinner ? "var(--positive-border)" : "var(--accent-primary-border)",
-        borderTopWidth: 3,
-        borderTopColor: isWinner ? "var(--positive)" : "var(--accent-primary)",
-      }}
+      className={isWinner ? "hero-card-argos stack-md" : "hero-card-argos stack-md"}
+      style={
+        isWinner
+          ? undefined
+          : {
+              background: "var(--bg-panel)",
+            }
+      }
     >
       <div className="split-row">
         <div>
-          <span className={`badge ${isWinner ? "badge-positive" : "badge-info"}`}>
+          <span className={isWinner ? "argos-pill argos-pill-lime" : "argos-pill"}>
             <TrendingUp size={12} aria-hidden="true" />
             {title}
           </span>
-          <h3 className="section-title" style={{ marginTop: 8 }}>
+          <h3 className="section-title" style={{ marginTop: 8, color: "var(--hero-text)" }}>
             {sanitizeDisplayText(candidate.company_name)} ({candidate.ticker})
           </h3>
-          <div className="small muted">
+          <div className="small" style={{ color: "var(--hero-muted)" }}>
             {sanitizeDisplayText(t.options.sectors[candidate.sector] ?? candidate.sector)} ·{" "}
             {t.options.horizons[forecastHorizon] ?? forecastHorizon} {t.scanner.horizonSuffix}
           </div>

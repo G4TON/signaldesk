@@ -129,8 +129,17 @@ export function DebatePanel({
           </div>
 
           <div className="grid-2">
-            {activeForecast.agent_debate.map((msg) => (
-              <div key={msg.message_id} className="panel-elevated stack-sm">
+            {activeForecast.agent_debate.map((msg) => {
+              const roleClass =
+                msg.authorized_role === "BULL"
+                  ? "agent-card-bull"
+                  : msg.authorized_role === "BEAR"
+                    ? "agent-card-bear"
+                    : msg.authorized_role === "RISK"
+                      ? "agent-card-risk"
+                      : "agent-card-judge";
+              return (
+              <div key={msg.message_id} className={`panel-elevated stack-sm ${roleClass}`}>
                 <div className="split-row">
                   <span
                     className={`badge ${
@@ -165,7 +174,8 @@ export function DebatePanel({
                   </div>
                 ) : null}
               </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       )}

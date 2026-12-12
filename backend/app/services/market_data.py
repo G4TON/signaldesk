@@ -638,3 +638,73 @@ def capture_market_snapshot(
     db.add(snap)
     db.flush()
     return snap
+
+
+_HISTORY_PERIODS: dict[str, tuple[str, int]] = {"1M": ("1mo", 21), "3M": ("3mo", 63), "6M": ("6mo", 126)}
+_HISTORY_CACHE: dict[tuple[str, str], tuple[float, list[dict[str, Any]]]] = {}
+_HISTORY_CACHE_TTL_SECONDS = 900.0
+_HISTORY_LOCK = Lock()
+
+
+def _download_yf_closes(symbol: str, period: str, timeout_seconds: float) -> dict[str, float]:
+    """Fetch daily closing prices keyed by ISO date from yfinance."""
+    import yfinance as yf  # local import to keep cold startup fast
+
+    hist = yf.Ticker(symbol).history(period=period, interval="1d", auto_adjust=True, timeout=timeout_seconds)
+    if hist is None or hist.empty or "Close" not in hist:
+        return {}
+    closes = hist["Close"].dropna()
+    out: dict[str, float] = {}
+    for ts, val in closes.items():
+        price = float(val)
+        if price > 0:
+            out[ts.date().isoformat()] = price
+    return out
+
+
+def fetch_market_history_comparison(
+    instrument: Instrument,
+    window: str = "6M",
+) -> list[dict[str, Any]]:
+    """Return daily historical closes aligned vs NIFTY 50 (^NSEI) and rebased to 100.
+
+    Returns an empty list when offline or when market_data_mode is snapshot_only.
+    """
+    cfg = get_settings()
+    if cfg.market_data_mode == "snapshot_only" or _CIRCUIT_BREAKER.is_open("yfinance"):
+        return []
+    norm_window = window if window in _HISTORY_PERIODS else "6M"
+    cache_key = (instrument.instrument_id, norm_window)
+    now_mono = time.monotonic()
+    with _HISTORY_LOCK:
+        cached = _HISTORY_CACHE.get(cache_key)
+        if cached and now_mono - cached[0] < _HISTORY_CACHE_TTL_SECONDS:
+            return cached[1]
+
+    period, max_bars = _HISTORY_PERIODS[norm_window]
+    yf_symbol = f"{instrument.ticker}.NS" if instrument.exchange == "NSE" else f"{instrument.ticker}.BO"
+    try:
+        stock_map = _download_yf_closes(yf_symbol, period, cfg.provider_timeout_seconds)
+        bench_map = _download_yf_closes("^NSEI", period, cfg.provider_timeout_seconds)
+    except Exception as exc:
+        logger.warning("Historical comparison fetch failed for %s: %s", instrument.ticker, exc)
+        return []
+
+    common_dates = sorted(set(stock_map) & set(bench_map))[-max_bars:]
+    if len(common_dates) < 2:
+        return []
+    stock_base = stock_map[common_dates[0]]
+    bench_base = bench_map[common_dates[0]]
+    points = [
+        {
+            "date": d,
+            "stock_close": round(stock_map[d], 2),
+            "benchmark_close": round(bench_map[d], 2),
+            "stock_rebased": round((stock_map[d] / stock_base) * 100.0, 2),
+            "benchmark_rebased": round((bench_map[d] / bench_base) * 100.0, 2),
+        }
+        for d in common_dates
+    ]
+    with _HISTORY_LOCK:
+        _HISTORY_CACHE[cache_key] = (now_mono, points)
+    return points

@@ -158,6 +158,11 @@ describe("SectionEvidence & TwoStageConfirmModal (Section C)", () => {
     await waitFor(() => {
       expect(screen.getByText("Factual: UNVERIFIED")).toBeInTheDocument();
     });
+    expect(screen.getByTestId("evidence-flow-diagram")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /Blocked \/ Injection/i }));
+    expect(
+      screen.getAllByText(/TCS faces cautious retail spending in North America\./i).length,
+    ).toBeGreaterThanOrEqual(1);
 
     // Separate security status + genuine negative claim still visible
     expect(screen.getByText("Security: INJECTION_DETECTED")).toBeInTheDocument();

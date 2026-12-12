@@ -19,6 +19,7 @@ import type {
   HealthResponse,
   InstrumentOut,
   MarketDataRecordOut,
+  MarketHistoryOut,
   MarketShockRequest,
   ModelReliabilityResponse,
   OrderStatus,
@@ -82,6 +83,13 @@ export const api = {
   ): Promise<MarketDataRecordOut> =>
     apiRequest(
       `${API_V1}/instruments/${encodeURIComponent(instrumentId)}/market-data?use_fallback_only=${String(useFallbackOnly)}`,
+    ),
+  getInstrumentHistory: (
+    instrumentId: string,
+    window: "1M" | "3M" | "6M" = "6M",
+  ): Promise<MarketHistoryOut> =>
+    apiRequest(
+      `${API_V1}/instruments/${encodeURIComponent(instrumentId)}/history?window=${window}`,
     ),
 
   // Stock Scanner

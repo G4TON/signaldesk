@@ -389,6 +389,9 @@ describe("Parts 1 to 5 Comprehensive Frontend Verification", () => {
     expect(await screen.findByText(/90% Interval/i)).toBeInTheDocument();
     expect(screen.getByText(/Risk \/ Reward:/i)).toBeInTheDocument();
     expect(screen.getByText(/Slippage\+Spread/i)).toBeInTheDocument();
+    expect(screen.getByTestId("signals-hero-card")).toBeInTheDocument();
+    expect(screen.getByTestId("reasoning-ladder")).toBeInTheDocument();
+    expect(screen.getByText(/How SignalDesk Built This Forecast/i)).toBeInTheDocument();
     expect(
       await screen.findByText(/Latest Verified News Backing This Forecast/i),
     ).toBeInTheDocument();

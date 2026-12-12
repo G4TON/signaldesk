@@ -22,6 +22,7 @@ import { TwoStageConfirmModal } from "./TwoStageConfirmModal";
 import { AuditReliabilityPanel } from "./evidence/AuditReliabilityPanel";
 import { ClaimCard } from "./evidence/ClaimCard";
 import { DebatePanel } from "./evidence/DebatePanel";
+import { EvidenceFlowDiagram } from "./evidence/EvidenceFlowDiagram";
 import { ScenarioComparisonPanel } from "./evidence/ScenarioComparisonPanel";
 import { SubmitClaimPanel } from "./evidence/SubmitClaimPanel";
 
@@ -379,6 +380,10 @@ export function SectionEvidence({
           aria-labelledby="subtab-claims"
           className="stack-md"
         >
+          {overview ? (
+            <EvidenceFlowDiagram claims={overview.claims} forecast={baselineForecast} />
+          ) : null}
+
           <div data-tour="submit-claim-panel">
             <SubmitClaimPanel
               instrumentId={activeInstrumentId}

@@ -464,6 +464,57 @@ export function SectionScanner({
                 </div>
               ) : null}
 
+              {activeScan.candidates.some((c) => !c.excluded) ? (
+                <div className="stack-sm" data-testid="scanner-wallet-cards">
+                  <div>
+                    <strong className="small">{t.signals.walletHeading}</strong>
+                    <div className="small muted">{t.signals.walletCaption}</div>
+                  </div>
+                  <div className="stock-wallet-grid" role="list">
+                    {activeScan.candidates
+                      .filter((c) => !c.excluded)
+                      .sort((a, b) => (b.expected_net_return ?? -9) - (a.expected_net_return ?? -9))
+                      .map((cand) => {
+                        const isWinnerCard = activeScan.winner?.instrument_id === cand.instrument_id;
+                        const net = cand.expected_net_return ?? 0;
+                        const dirSymbol = net > 0.0005 ? "▲" : net < -0.0005 ? "▼" : "■";
+                        return (
+                          <button
+                            key={cand.instrument_id}
+                            type="button"
+                            role="listitem"
+                            className={`stock-wallet-card${isWinnerCard ? " is-winner" : ""}`}
+                            onClick={() => onInspectSignals(cand.instrument_id)}
+                          >
+                            <div className="stock-wallet-head">
+                              <span className="stock-wallet-avatar" aria-hidden="true">
+                                {cand.ticker.slice(0, 1)}
+                              </span>
+                              <span className="badge badge-neutral mono">{cand.ticker}</span>
+                            </div>
+                            <div className="small muted">
+                              {sanitizeDisplayText(cand.company_name)}
+                            </div>
+                            <div
+                              className={`stock-wallet-prob mono ${
+                                net > 0.0005 ? "text-positive" : net < -0.0005 ? "text-negative" : ""
+                              }`}
+                            >
+                              {formatSignedPct(cand.expected_net_return)}
+                            </div>
+                            <div className="small">
+                              {dirSymbol}{" "}
+                              {cand.risk_adjusted_score !== null
+                                ? `${t.scanner.colRiskAdj}: ${cand.risk_adjusted_score.toFixed(2)}`
+                                : t.scanner.statusAnalyzed}
+                            </div>
+                          </button>
+                        );
+                      })}
+                  </div>
+                </div>
+              ) : null}
+
               <details className="accordion">
                 <summary>
                   <span>

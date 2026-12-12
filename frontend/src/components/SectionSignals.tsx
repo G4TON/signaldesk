@@ -43,6 +43,7 @@ import { EmptyStatePanel, ErrorBanner, LoadingPanel } from "./EmptyErrorState";
 import { PriceForecastChart } from "./PriceForecastChart";
 import { RunScopeBadge, SignalStateBadge } from "./StatusBadges";
 import { VoiceBriefingButton } from "./VoiceBriefingButton";
+import { ReasoningLadder } from "./signals/ReasoningLadder";
 import { SignalRulesAccordion } from "./signals/SignalRulesAccordion";
 
 interface SectionSignalsProps {
@@ -475,6 +476,48 @@ export function SectionSignals({
               ) : null}
 
               <div className="panel stack-md" data-tour="signals-plan">
+                {forecast ? (
+                  <div className="hero-card-argos" data-testid="signals-hero-card">
+                    <div className="hero-card-top">
+                      <div>
+                        <div className="hero-card-kicker">
+                          <span>
+                            {selectedInstrument
+                              ? sanitizeDisplayText(selectedInstrument.company_name)
+                              : selectedSignal.ticker}
+                          </span>
+                          <span className="hero-ticker-pill">{selectedSignal.ticker}</span>
+                        </div>
+                        <div className="hero-big-metric">
+                          <span className="hero-big-number mono">
+                            {formatPct(forecast.probability_positive, 0)}
+                          </span>
+                          <span className="argos-pill argos-pill-lime mono">
+                            {(selectedSignal.estimated_net_return ?? 0) >= 0 ? "▲" : "▼"}{" "}
+                            {formatSignedPct(selectedSignal.estimated_net_return)}
+                          </span>
+                        </div>
+                        <p className="hero-sub-caption">
+                          {t.signals.heroWinChance} ({forecast.forecast_horizon} · {forecast.benchmark})
+                        </p>
+                      </div>
+                      <div className="argos-chips" role="list">
+                        <span className="argos-pill" role="listitem">
+                          {t.badges.signalStates[selectedSignal.state] ?? selectedSignal.state}
+                        </span>
+                        <span className="argos-pill mono" role="listitem">
+                          {forecast.evidence_ids.length} {t.signals.newsSourcesWord}
+                        </span>
+                        {totalCostPct !== null ? (
+                          <span className="argos-pill mono" role="listitem">
+                            {t.signals.costsPrefix}: {formatPct(totalCostPct, 2)}
+                          </span>
+                        ) : null}
+                      </div>
+                    </div>
+                  </div>
+                ) : null}
+
                 <div className="split-row">
                   <div>
                     <div className="row-wrap">
@@ -698,6 +741,8 @@ export function SectionSignals({
                       );
                     }}
                   />
+
+                  {forecast ? <ReasoningLadder forecast={forecast} signal={selectedSignal} /> : null}
 
                   <div className="panel-subtle stack-sm" data-testid="forecast-news-panel">
                     <div className="split-row">

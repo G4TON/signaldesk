@@ -8,9 +8,10 @@ from app.api.deps import enforce_rate_limit
 from app.api.serializers import serialize_market_snapshot
 from app.db.models import Instrument
 from app.db.session import get_db
-from app.schemas.api import InstrumentOut, MarketDataRecordOut
+from app.schemas.api import InstrumentOut, MarketDataRecordOut, MarketHistoryOut
 from app.services.market_data import (
     capture_market_snapshot,
+    fetch_market_history_comparison,
     resolve_instrument,
     seed_instruments_if_empty,
 )
@@ -42,3 +43,26 @@ def get_market_data(
         )
     snap = capture_market_snapshot(db, inst, force_snapshot_fallback=use_fallback_only)
     return serialize_market_snapshot(snap)
+
+
+@router.get("/{instrument_id}/history", response_model=MarketHistoryOut)
+def get_market_history(
+    instrument_id: str,
+    window: str = Query(default="6M", pattern="^(1M|3M|6M)$"),
+    db: Session = Depends(get_db),
+) -> MarketHistoryOut:
+    seed_instruments_if_empty(db)
+    inst = resolve_instrument(db, instrument_id)
+    if not inst:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Instrument '{instrument_id}' not found by exact ID, ISIN, or ticker.",
+        )
+    points = fetch_market_history_comparison(inst, window=window)
+    return MarketHistoryOut(
+        instrument_id=inst.instrument_id,
+        ticker=inst.ticker,
+        benchmark="NIFTY 50",
+        window=window,
+        points=points,
+    )

@@ -151,7 +151,7 @@ describe("SectionSignals (Section B)", () => {
     expect(screen.getAllByText("BUY_CONDITION_MET").length).toBeGreaterThanOrEqual(1);
     expect(await screen.findByText(/Cached Snapshot Fallback:/i)).toBeInTheDocument();
     expect(screen.getByText(/24 shares/i)).toBeInTheDocument();
-    expect(screen.getByText(/0.42%/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/0.42%/i).length).toBeGreaterThanOrEqual(1);
     expect(tradeSpy).not.toHaveBeenCalled();
   });
 
